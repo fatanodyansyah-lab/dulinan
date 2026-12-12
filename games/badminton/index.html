@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dulinan • Badminton</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #254976, #101534);
+      color: white;
+      font: 600 18px system-ui;
+      text-align: center;
+      min-height: 100dvh;
+    }
+    #court {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    header,
+    aside,
+    footer {
+      position: fixed;
+      background: #101534ea;
+      border: 1px solid #ffffff33;
+      border-radius: 22px;
+      padding: 14px 22px;
+    }
+    header,
+    footer {
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    header {
+      top: 2vh;
+    }
+    footer {
+      bottom: 2vh;
+    }
+    aside {
+      right: 2vw;
+      top: 22%;
+      width: 222px;
+    }
+    h1 {
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: #afecff;
+      margin: 0 0 6px;
+    }
+    b {
+      font-size: 28px;
+      color: #6de6ff;
+    }
+    b:last-child {
+      color: #ffac88;
+    }
+    small {
+      display: block;
+      color: #d7e8ff;
+      font-size: 15px;
+      margin: 9px auto;
+    }
+    #qr {
+      width: 100%;
+      border-radius: 12px;
+    }
+    main {
+      max-width: 440px;
+      margin: auto;
+      padding: 6vh 20px;
+    }
+    button {
+      font: inherit;
+      padding: 17px 10px;
+      border: 0;
+      border-radius: 18px;
+      background: #bbf357;
+      color: #162854;
+      margin: 5px;
+      width: 44%;
+      touch-action: manipulation;
+    }
+    #cal {
+      width: 94%;
+      background: #84deff;
+    }
+    #cue {
+      padding: 20px;
+      border-radius: 20px;
+      background: #ffffff16;
+      font-size: 26px;
+    }
+    #cue.go {
+      background: #bbf357;
+      color: #172545;
+    }
+    #error {
+      position: fixed;
+      top: 40%;
+      width: 100%;
+      background: #812d48;
+      padding: 20px;
+    }
+  </style>
+  <section hidden>
+    <canvas id="court"></canvas>
+    <header>
+      <h1>DULINAN • BADMINTON</h1>
+      <div id="score"></div>
+    </header>
+    <aside>
+      Gabung lewat HP<small>Pindai QR yang sama</small><canvas id="qr"></canvas>
+      <div id="count"></div>
+    </aside>
+    <footer id="info">Menyiapkan lapangan…</footer>
+  </section>
+  <main hidden>
+    <h1>DULINAN • BADMINTON</h1>
+    <h2 id="seat"></h2>
+    <div id="cue"></div>
+    <button id="cal">Kalibrasi sensor</button
+    ><small id="note"
+      >Pegang HP tegak dan diam saat kalibrasi. Gunakan HTTPS untuk
+      sensor.</small
+    >
+    <p>Ayun pendek dari pergelangan. Pegang erat dan jaga jarak.</p>
+    <div id="keys"></div>
+    <small>Ketuk tombol untuk bermain tanpa sensor.</small>
+  </main>
+  <div hidden id="error"></div>
+  <script defer src="/play.js"></script>
+</html>

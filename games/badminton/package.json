@@ -1,0 +1,16 @@
+{
+  "name": "badminton",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test",
+    "build": "esbuild client.js --bundle --minify --outfile=play.js",
+    "start": "npm run build && node server.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0",
+    "ws": "^8.23.2"
+  }
+}

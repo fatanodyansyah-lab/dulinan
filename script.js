@@ -141,6 +141,18 @@
       spriteY: '0%',
       url: 'games/suku_kata_seru/index.html',
     },
+    {
+      name: 'Badminton',
+      tag: 'PC + 4 HP',
+      tagIcon: '🏸',
+      theme: 'theme-blue',
+      overlay: 'linear-gradient(145deg, #16be98, #105886)',
+      playColor: '#105886',
+      artClass: 'badminton-art',
+      spriteX: '0%',
+      spriteY: '0%',
+      url: 'games/badminton/',
+    },
   ];
 
   const homeScreen = document.getElementById('home-screen');
@@ -165,6 +177,7 @@
   let toastTimer = null;
 
   function setSprite(element, game) {
+    element.classList.toggle('badminton-art', game.artClass === 'badminton-art');
     element.classList.toggle('bowling-art', game.artClass === 'bowling-art');
     element.style.setProperty('--sprite-x', game.spriteX);
     element.style.setProperty('--sprite-y', game.spriteY);

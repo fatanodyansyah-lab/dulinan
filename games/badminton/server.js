@@ -9,6 +9,10 @@ import { match, hit, tick, ready } from "./game.js";
 export function serve(port, tls) {
   const files = new Map([
     ["/", "index.html"],
+    ["/index.html", "index.html"],
+    ["/games/badminton/", "index.html"],
+    ["/games/badminton/index.html", "index.html"],
+    ["/games/badminton/play.js", "play.js"],
     ["/play.js", "play.js"],
   ]);
   const server = tls ? secureServer(tls) : createServer();

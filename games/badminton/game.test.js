@@ -54,13 +54,13 @@ test(
       cert: readFileSync(process.env.TEST_CERT),
       key: readFileSync(process.env.TEST_KEY),
     };
-    const server = serve(0, tls);
-    await once(server, "listening");
-    const url = (tls ? "wss" : "ws") + "://127.0.0.1:" + server.address().port + "/";
+    const server = process.env.TEST_WSS ? null : serve(0, tls);
+    if (server) await once(server, "listening");
+    const url = process.env.TEST_WSS || (tls ? "wss" : "ws") + "://127.0.0.1:" + server.address().port + "/";
     const clients = [];
     t.after(() => {
       clients.forEach((c) => c.close());
-      server.close();
+      server?.close();
     });
     function connect(path = "") {
       const c = new WebSocket(url + path);
@@ -105,3 +105,16 @@ test(
     assert.equal(end.turn, 3);
   },
 );
+
+import { controllerUrl, socketUrl } from "./links.js";
+import QRCode from "qrcode";
+
+test("QR HTTPS mempertahankan folder Pages dan menghubungkan HP ke server PC", () => {
+  const pc = "https://dulinan.space/games/badminton/index.html?v=2";
+  const hp = controllerUrl(pc, "0123456789abcdef");
+  assert.equal(hp, "https://dulinan.space/games/badminton/?room=0123456789abcdef");
+  assert.ok(QRCode.create(hp).modules.size > 0);
+  assert.equal(socketUrl(pc), "wss://ws.dulinan.space/");
+  assert.equal(socketUrl(hp), "wss://ws.dulinan.space/?room=0123456789abcdef");
+  assert.equal(socketUrl("http://localhost:8080/"), "ws://localhost:8080/");
+});

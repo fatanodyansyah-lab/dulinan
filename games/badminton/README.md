@@ -2,7 +2,23 @@
 
 Prototipe ganda untuk satu layar PC WebGL 2 dan empat browser HP.
 Jalankan dari folder ini dengan Node.js 24 dan npm. Situs Dulinan statis
-tidak menjalankan server ruang. Prototipe ini punya alamat sendiri di root server.
+tidak menjalankan server ruang. Server Node juga dapat menyajikan game di root.
+
+## Produksi
+
+GitHub Pages menerbitkan akar main. Jalankan npm ci dan npm run build
+setiap kali mengubah klien, lalu commit play.js bersama sumbernya.
+Buka https://dulinan.space/games/badminton/ untuk PC dan QR.
+
+Arahkan DNS ws.dulinan.space ke host Node 24. Jalankan npm ci lalu
+npm start dari games/badminton dengan satu proses (ruang disimpan di RAM).
+Teruskan HTTPS port 443 dengan sertifikat valid dan WebSocket Upgrade
+di / beserta query string ke HTTP port 8080 atau PORT yang dikonfigurasi.
+Jika nama host berubah, sesuaikan links.js dan build ulang.
+Setelah deploy, jalankan TEST_WSS=wss://ws.dulinan.space/ npm test
+untuk menguji ruang sementara, empat kontroler, reli dan skor.
+
+## Lokal
 
 ```sh
 npm ci

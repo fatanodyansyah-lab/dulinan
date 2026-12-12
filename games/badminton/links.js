@@ -1,0 +1,18 @@
+export function controllerUrl(page, code) {
+  const url = new URL("./", page);
+  url.searchParams.set("room", code);
+  return url.href;
+}
+
+export function socketUrl(page) {
+  const url = new URL(page);
+  const room = url.searchParams.get("room");
+  const socket = new URL("/", url);
+  socket.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+  if (["dulinan.space", "www.dulinan.space"].includes(url.hostname)) {
+    socket.protocol = "wss:";
+    socket.host = "ws.dulinan.space";
+  }
+  if (room !== null) socket.searchParams.set("room", room);
+  return socket.href;
+}

@@ -1,33 +1,37 @@
+import { controllerUrl, socketUrl } from "./links.js";
 import QRCode from "qrcode";
 import { court } from "./court.js";
 import { sample, classify } from "./sensor.js";
 const $ = (s) => document.querySelector(s);
 const room = new URLSearchParams(location.search).get("room");
 const name = (i) => (i < 2 ? "Biru " : "Jingga ") + ((i % 2) + 1);
-const ws = new WebSocket(
-  (location.protocol === "https:" ? "wss://" : "ws://") +
-    location.host +
-    location.search,
-);
+const ws = new WebSocket(socketUrl(location.href));
+const timeout = setTimeout(() => ws.close(), 15000);
+function connected() {
+  clearTimeout(timeout);
+  $("#connecting").hidden = true;
+}
 let seat,
   draw,
   active = false;
 function fail(text) {
+  connected();
   $("#error").hidden = false;
   $("#error").textContent = text;
 }
 ws.onclose = (e) =>
   fail(
-    (e.reason || "Koneksi putus") +
+    (e.reason || "Server Badminton terputus atau belum tersedia") +
       ". Muat ulang atau pindai kembali QR di PC.",
   );
 ws.onmessage = ({ data }) => {
+  connected();
   const s = JSON.parse(data);
   if (s.code) {
     $("section").hidden = false;
     QRCode.toCanvas(
       $("#qr"),
-      location.origin + "/?room=" + s.code,
+      controllerUrl(location.href, s.code),
       { width: 320, margin: 4 },
       (err) => {
         $("#qr").style.width = "100%";

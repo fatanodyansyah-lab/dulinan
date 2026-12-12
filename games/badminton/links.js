@@ -1,5 +1,7 @@
 export function controllerUrl(page, code) {
   const url = new URL("./", page);
+  const version = new URL(page).searchParams.get("v");
+  if (version) url.searchParams.set("v", version);
   url.searchParams.set("room", code);
   return url.href;
 }

@@ -112,7 +112,7 @@ import QRCode from "qrcode";
 test("QR HTTPS mempertahankan folder Pages dan menghubungkan HP ke server PC", () => {
   const pc = "https://dulinan.space/games/badminton/index.html?v=2";
   const hp = controllerUrl(pc, "0123456789abcdef");
-  assert.equal(hp, "https://dulinan.space/games/badminton/?room=0123456789abcdef");
+  assert.equal(hp, "https://dulinan.space/games/badminton/?v=2&room=0123456789abcdef");
   assert.ok(QRCode.create(hp).modules.size > 0);
   assert.equal(socketUrl(pc), "wss://ws.dulinan.space/");
   assert.equal(socketUrl(hp), "wss://ws.dulinan.space/?room=0123456789abcdef");

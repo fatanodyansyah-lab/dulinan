@@ -5,6 +5,8 @@ import { sample, classify } from "./sensor.js";
 const $ = (s) => document.querySelector(s);
 const room = new URLSearchParams(location.search).get("room");
 const name = (i) => (i < 2 ? "Biru " : "Jingga ") + ((i % 2) + 1);
+$("#help").onclick=()=>$("dialog").showModal();
+let best=0, finished=false, joined=false;
 const ws = new WebSocket(socketUrl(location.href));
 const timeout = setTimeout(() => ws.close(), 15000);
 function connected() {
@@ -17,15 +19,27 @@ let seat,
 function fail(text) {
   connected();
   $("#error").hidden = false;
-  $("#error").textContent = text;
+  $("#error p").textContent = text;
 }
-ws.onclose = (e) =>
+ws.onclose = (e) => {
+  active=false;
+  if(finished) return;
+  if(!joined && room===null && new URL(ws.url).hostname==="ws.dulinan.space"){
+    const url=new URL(location.href);
+    url.searchParams.set("relay","1");
+    location.replace(url);
+    return;
+  }
+
   fail(
     (e.reason || "Server Badminton terputus atau belum tersedia") +
       ". Muat ulang atau pindai kembali QR di PC.",
   );
+};
 ws.onmessage = ({ data }) => {
   connected();
+  joined=true;
+  if(finished)return;
   const s = JSON.parse(data);
   if (s.code) {
     $("section").hidden = false;
@@ -48,35 +62,37 @@ ws.onmessage = ({ data }) => {
   }
   if (s.seat !== undefined) {
     seat = s.seat;
+    if(seat>=2) $("main").style.setProperty("--team","#ad370b");
     $("main").hidden = false;
     $("#seat").textContent = name(seat);
     return;
   }
   const count = s.online.filter(Boolean).length;
-  const cue =
-    count < 4
-      ? "Menunggu HP • " + count + "/4"
-      : name(s.turn) +
-        (s.ready ? (s.flight ? " • Pukul!" : " • Servis!") : " • Bersiap");
-  if (room !== null) {
-    active = s.ready && s.turn === seat;
-    $("#cue").textContent = active
-      ? s.flight
-        ? "Pukul sekarang!"
-        : "Servis sekarang!"
-      : cue;
-    $("#cue").classList.toggle("go", active);
-  } else {
-    $("aside").hidden = count === 4;
-    $("#count").textContent = count + " / 4 terhubung";
-    $("#score").innerHTML =
-      "<b>Biru " + s.score[0] + "</b>　·　<b>" + s.score[1] + " Jingga</b>";
-    $("#info").textContent =
-      cue +
-      "　·　" +
-      (s.flight
-        ? s.flight.shot.toUpperCase() + "　·　Reli " + s.rally
-        : "Reli terakhir " + (s.last || 0));
+  best=Math.max(best,s.rally,s.last||0);
+  finished=Math.max(...s.score)>=7;
+  const winner=(s.score[0]>s.score[1]?"Biru":"Jingga")+" menang!";
+  const cue=count<4 ? "Menunggu HP • "+count+"/4" :
+    name(s.turn)+(s.ready?(s.flight?" • Pukul!":" • Servis!"):" • Bersiap");
+  if(room!==null){
+    active=!finished && s.ready && s.turn===seat;
+    $("#cue").textContent=finished?winner+" "+s.score.join(" – ")+" • Pindai QR baru":active?s.flight?"Pukul sekarang!":"Servis sekarang!":cue;
+    $("#cue").classList.toggle("go",active);
+    for(const key of $("#keys").children) key.disabled=!active;
+  }else{
+    const lobby=count<4&&!finished;
+    $("aside").hidden=$("#title").hidden=!lobby;
+    $("header").hidden=$("#info").hidden=lobby||finished;
+    $("#count").textContent=count+" / 4 terhubung";
+    s.online.forEach((on,i)=>$("#slots").children[i].classList.toggle("on",on));
+    $("header b").textContent="Biru  "+s.score[0];
+    $("header b:last-child").textContent=s.score[1]+"  Jingga";
+    $("#info").textContent=cue+"　•　"+(s.flight?s.flight.shot.toUpperCase()+"　Reli "+s.rally:"Reli terakhir "+(s.last||0));
+    if(finished){
+      $("article").hidden=false;
+      $("#winner").textContent=winner;
+      $("#final").textContent=s.score.join(" – ");
+      $("#stats").textContent="Reli terpanjang • "+best+" pukulan";
+    }
     draw?.(s);
   }
 };
@@ -93,7 +109,9 @@ for (const [shot, label] of Object.entries({
   drop: "Drop lembut",
 })) {
   const button = document.createElement("button");
-  button.textContent = label;
+  button.dataset.icon={lob:"↗",smash:"↘",drive:"→",drop:"⤵"}[shot];
+  button.disabled=true;
+  button.textContent = label.split(" ")[0];
   button.onclick = () => swing(shot);
   $("#keys").append(button);
 }

@@ -118,3 +118,10 @@ test("QR HTTPS mempertahankan folder Pages dan menghubungkan HP ke server PC", (
   assert.equal(socketUrl(hp), "wss://ws.dulinan.space/?room=0123456789abcdef");
   assert.equal(socketUrl("http://localhost:8080/"), "ws://localhost:8080/");
 });
+
+test("QR cadangan menjaga PC dan HP pada relay organisasi yang sama", () => {
+  const pc = "https://dulinan.space/games/badminton/?v=3&relay=1";
+  const hp = controllerUrl(pc, "abc");
+  assert.equal(socketUrl(pc), "wss://badminton-dulinanspace.fural.space/");
+  assert.equal(socketUrl(hp), socketUrl(pc) + "?room=abc");
+});

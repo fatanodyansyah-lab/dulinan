@@ -76,3 +76,16 @@ dengan sertifikat untuk 127.0.0.1, kunci dan CA tepercaya saat menjalankan tes.
 
 Uji fisik tersisa meliputi tampilan kamera WebGL, pemindaian QR, izin iOS
 dan Android, arah serta ambang ayunan, dan latensi Wi-Fi empat HP.
+
+## Ganda 7 poin
+
+Saat koneksi awal PC ke ws.dulinan.space gagal, halaman mencoba relay
+Badminton organisasi di badminton-dulinanspace.fural.space. Parameter
+relay=1 di QR menjaga keempat HP tetap di server yang sama. Bila HP
+terputus, muat ulang tautannya untuk mengambil kursi kosong. Permainan
+berhenti sementara sampai keempat kursi terisi.
+
+Klien mengakhiri pertandingan di 7 poin. Pilih Main lagi di PC dan pindai
+QR baru di setiap HP. Server lama tetap bisa digunakan tanpa perubahan
+protokol. Uji relay dengan
+`TEST_WSS=wss://badminton-dulinanspace.fural.space/ npm test`.

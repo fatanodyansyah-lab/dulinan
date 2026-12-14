@@ -151,7 +151,7 @@
       artClass: 'badminton-art',
       spriteX: '0%',
       spriteY: '0%',
-      url: 'games/badminton/?v=fa4eaa44',
+      url: 'games/badminton/?v=8465000a',
     },
   ];
 
